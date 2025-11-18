@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Denúncia - Defesa Digital</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        .form-container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            margin: 50px 0;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+        .form-control {
+            border-radius: 10px;
+            border: 2px solid #e9ecef;
+            transition: border-color 0.3s ease;
+        }
+        .form-control:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+        }
+        .btn-submit {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            border: none;
+            border-radius: 25px;
+            padding: 12px 30px;
+            color: white;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        .btn-submit:hover {
+            transform: scale(1.05);
+            color: white;
+        }
+        .alert {
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <i class="fas fa-shield-alt me-2"></i>Defesa Digital
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">Início</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/denuncia">Denúncia</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/dicas">Dicas</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/ajuda">Ajuda</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="form-container">
+            <h2 class="text-center mb-4">
+                <i class="fas fa-exclamation-triangle text-danger me-2"></i>Denúncia de Golpe Bancário
+            </h2>
+            <p class="text-center text-muted mb-4">
+                Ajude a combater os golpes bancários reportando sua experiência. Suas informações são importantes para proteger outros usuários.
+            </p>
+
+            <% if (typeof success !== 'undefined' && success) { %>
+                <div class="alert alert-success" role="alert">
+                    <i class="fas fa-check-circle me-2"></i>Denúncia enviada com sucesso! Obrigado por ajudar a combater os golpes.
+                </div>
+            <% } %>
+
+            <form action="/denuncia" method="POST">
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="nome" class="form-label">
+                            <i class="fas fa-user me-1"></i>Nome Completo
+                        </label>
+                        <input type="text" class="form-control" id="nome" name="nome" required>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label for="email" class="form-label">
+                            <i class="fas fa-envelope me-1"></i>Email
+                        </label>
+                        <input type="email" class="form-control" id="email" name="email" required>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label for="telefone" class="form-label">
+                        <i class="fas fa-phone me-1"></i>Telefone
+                    </label>
+                    <input type="tel" class="form-control" id="telefone" name="telefone">
+                </div>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="banco" class="form-label">
+                            <i class="fas fa-university me-1"></i>Banco Envolvido
+                        </label>
+                        <select class="form-control" id="banco" name="banco" required>
+                            <option value="">Selecione o banco</option>
+                            <option value="Banco do Brasil">Banco do Brasil</option>
+                            <option value="Bradesco">Bradesco</option>
+                            <option value="Itaú">Itaú</option>
+                            <option value="Santander">Santander</option>
+                            <option value="Caixa Econômica">Caixa Econômica</option>
+                            <option value="Nubank">Nubank</option>
+                            <option value="Inter">Inter</option>
+                            <option value="C6 Bank">C6 Bank</option>
+                            <option value="Outro">Outro</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label for="valor" class="form-label">
+                            <i class="fas fa-dollar-sign me-1"></i>Valor Perdido (R$)
+                        </label>
+                        <input type="number" class="form-control" id="valor" name="valor" step="0.01" min="0">
+                    </div>
+                </div>
+                <div class="mb-4">
+                    <label for="descricao" class="form-label">
+                        <i class="fas fa-file-alt me-1"></i>Descrição Detalhada do Golpe
+                    </label>
+                    <textarea class="form-control" id="descricao" name="descricao" rows="6" placeholder="Descreva como o golpe ocorreu, quais foram os contatos, mensagens recebidas, etc." required></textarea>
+                </div>
+                <div class="text-center">
+                    <button type="submit" class="btn btn-submit btn-lg">
+                        <i class="fas fa-paper-plane me-2"></i>Enviar Denúncia
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
